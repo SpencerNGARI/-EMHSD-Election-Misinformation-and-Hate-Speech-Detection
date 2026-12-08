@@ -4,6 +4,7 @@ matplotlib
 seaborn
 scikit-learn
 vaderSentiment
+emoji
 jupyter
 ipykernel
 nbformat
