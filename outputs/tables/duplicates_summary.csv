@@ -1,0 +1,12 @@
+metric,value
+retweet_count,53.0
+retweet_percent,3.3
+retweet_label_normal_count,1.0
+retweet_label_misinformation_count,52.0
+retweet_label_hate_speech_count,0.0
+exact_duplicate_extra_copies,57.0
+exact_duplicate_distinct_texts_repeated,43.0
+normalized_duplicate_extra_copies,74.0
+normalized_distinct_keys_repeated,49.0
+label_conflict_groups,5.0
+train_test_normalized_key_overlap,28.0
