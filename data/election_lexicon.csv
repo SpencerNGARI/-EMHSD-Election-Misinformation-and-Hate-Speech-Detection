@@ -1,0 +1,44 @@
+term,category,weight
+thieves,hate_cue,2
+wezi,hate_cue,2
+crooks,hate_cue,1
+looters,hate_cue,2
+snakes,hate_cue,3
+hyenas,hate_cue,3
+parasites,hate_cue,3
+vermin,hate_cue,3
+rats,hate_cue,3
+don't belong,hate_cue,3
+pack and leave,hate_cue,3
+go back where they came from,hate_cue,3
+ondoka,hate_cue,2
+waondoke,hate_cue,2
+kicked out,hate_cue,3
+not real kenyans,hate_cue,3
+by birth,hate_cue,2
+in their blood,hate_cue,3
+days here are numbered,hate_cue,3
+taught a lesson,hate_cue,3
+breaking,misinfo_cue,1
+just in,misinfo_cue,1
+share widely,misinfo_cue,2
+share before they delete,misinfo_cue,3
+leaked,misinfo_cue,2
+insiders,misinfo_cue,2
+sources say,misinfo_cue,1
+rigged,misinfo_cue,2
+postponed,misinfo_cue,1
+vote by sms,misinfo_cue,3
+media is hiding,misinfo_cue,3
+false,debunk_cue,2
+fake,debunk_cue,2
+debunked,debunk_cue,3
+fact check,debunk_cue,1
+not true,debunk_cue,2
+verify,debunk_cue,1
+#fakenewsalert,debunk_cue,3
+hate speech,counter_cue,3
+report it,counter_cue,2
+tribalism,counter_cue,2
+one kenya,counter_cue,2
+incitement,counter_cue,3

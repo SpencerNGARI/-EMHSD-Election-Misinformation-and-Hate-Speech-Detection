@@ -6,8 +6,20 @@ Run:  python starter_pipeline.py
 Install: pip install pandas numpy scikit-learn matplotlib vaderSentiment
 """
 import re
+import emoji
 import pandas as pd
 from pathlib import Path
+
+_RT_PREFIX_RE = re.compile(r"^\s*RT\b\s*@\w+:?\s*", re.IGNORECASE)
+_URL_RE = re.compile(
+    r"\[[^\]]*\]\(\s*[^)\s]+\s*\)|https?://\S*[^\s!?.,;:)\]}]+|www\.\S*[^\s!?.,;:)\]}]+|(?<![\w@])(?:[a-z0-9-]+\.)+[a-z]{2,}/\S*[^\s!?.,;:)\]}]+",
+    re.IGNORECASE,
+)
+_MENTION_RE = re.compile(r"@\w+")
+_HASHTAG_RE = re.compile(r"#(\w+)")
+_ELONGATION_RE = re.compile(r"([^\W\d_])\1{2,}")
+_QUOTE_RE = re.compile(r"""["“”„‟]|(?<!\w)['‘’‚‛]|['‘’‚‛](?!\w)""")
+_WHITESPACE_RE = re.compile(r"\s+")
 
 DATA = Path(__file__).parent / "data"
 LEX = Path(__file__).parent / "lexicons" / "election_lexicon.csv"
@@ -73,10 +85,44 @@ def extract_info(df):
 
 # ---------------- Task 2: Preprocess ----------------
 def clean_text(text):
-    """TODO: lowercase, replace URLs and mentions with tokens, handle hashtags, emojis,
-    elongations and the 'RT' prefix. Do NOT delete negations or Swahili words."""
+    """Normalize tweet text while retaining linguistic and social-media signals."""
+    # Non-string or missing values should be safe to clean without raising errors.
+    if not isinstance(text, str):
+        return ""
+
+    # Remove a leading retweet marker and its source account without disturbing other mentions.
+    text = _RT_PREFIX_RE.sub("", text, count=1)
+
+    # Replace links, including markdown links and bare shorteners, while retaining a URL signal.
+    text = _URL_RE.sub(
+        lambda match: (
+            " urltoken"
+            if match.end() < len(text) and text[match.end()] in "!?.,;:)]}"
+            else " urltoken "
+        ),
+        text,
+    )
+
+    # Replace account names with a token so mentions remain informative without specific handles.
+    text = _MENTION_RE.sub(" usertoken ", text)
+
+    # Keep hashtag topics while dropping only the marker character.
+    text = _HASHTAG_RE.sub(r"\1", text)
+
+    # Turn emojis into word tokens because default sklearn tokenizers drop raw emoji characters.
+    text = emoji.demojize(text, delimiters=(" emoji_", " "))
+
+    # Normalize case before tokenization and spelling-variant handling.
     text = text.lower()
-    return text
+
+    # Collapse long letter runs to two characters, preserving doubled vowels in Swahili words.
+    text = _ELONGATION_RE.sub(lambda match: match.group(1) * 2, text)
+
+    # Remove quote marks but retain internal apostrophes such as the one in "don't".
+    text = _QUOTE_RE.sub("", text)
+
+    # Normalize spacing so token counts do not depend on original whitespace.
+    return _WHITESPACE_RE.sub(" ", text).strip()
 
 
 # ---------------- Task 3: Features ----------------
