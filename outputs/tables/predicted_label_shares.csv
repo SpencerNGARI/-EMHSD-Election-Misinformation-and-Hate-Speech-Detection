@@ -1,0 +1,4 @@
+label,train_share,predicted_share
+normal,0.59,0.59
+misinformation,0.24875,0.245
+hate_speech,0.16125,0.165

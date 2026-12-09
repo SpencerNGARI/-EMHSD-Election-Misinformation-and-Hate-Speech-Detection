@@ -328,6 +328,13 @@ def train_and_evaluate(train):
     return model, metrics
 
 
+def fit_final_model(train, alpha):
+    """Fit the selected model on all labeled training rows and return it."""
+    model = _make_model(alpha)
+    model.fit(train["text"], train["label"])
+    return model
+
+
 # ---------------- Task 6: Predict ----------------
 def write_predictions(test, predictions, path="predictions.csv"):
     pd.DataFrame({"tweet_id": test["tweet_id"], "label": predictions}).to_csv(path, index=False)
