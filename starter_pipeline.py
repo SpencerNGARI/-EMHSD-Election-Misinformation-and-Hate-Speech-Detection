@@ -18,7 +18,7 @@ _URL_RE = re.compile(
 _MENTION_RE = re.compile(r"@\w+")
 _HASHTAG_RE = re.compile(r"#(\w+)")
 _ELONGATION_RE = re.compile(r"([^\W\d_])\1{2,}")
-_QUOTE_RE = re.compile(r"""["“”„‟]|(?<!\w)['‘’‚‛]|['‘’‚‛](?!\w)""")
+_QUOTE_RE = re.compile(r"""["\u201c\u201d\u2018\u2019`]""")
 _WHITESPACE_RE = re.compile(r"\s+")
 
 DATA = Path(__file__).parent / "data"
@@ -85,7 +85,7 @@ def extract_info(df):
 
 # ---------------- Task 2: Preprocess ----------------
 def clean_text(text):
-    """Normalize tweet text while retaining linguistic and social-media signals."""
+    """Normalize tweets while preserving quote scope with a ``qtmark`` token."""
     # Non-string or missing values should be safe to clean without raising errors.
     if not isinstance(text, str):
         return ""
@@ -118,8 +118,8 @@ def clean_text(text):
     # Collapse long letter runs to two characters, preserving doubled vowels in Swahili words.
     text = _ELONGATION_RE.sub(lambda match: match.group(1) * 2, text)
 
-    # Remove quote marks but retain internal apostrophes such as the one in "don't".
-    text = _QUOTE_RE.sub("", text)
+    # Replace quote marks with a token so quoted text can differ from plain claims.
+    text = _QUOTE_RE.sub(" qtmark ", text)
 
     # Normalize spacing so token counts do not depend on original whitespace.
     return _WHITESPACE_RE.sub(" ", text).strip()
